@@ -1,12 +1,12 @@
 name: Auto-merge pre-commit.ci PRs
 
 # Merges pull requests opened by pre-commit.ci once CI is green.
-# Always squash-merges. Runs from the base branch and never checks out or
-# executes code from the pull request.
+# Always squash-merges. Runs on pull_request (same-repo bot branch only) and
+# never checks out or executes code from the pull request.
 # Renovate handles its own automerge; Dependabot PRs are ignored.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
 
 permissions:
